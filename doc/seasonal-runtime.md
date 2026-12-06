@@ -12,7 +12,7 @@ ThemeSource ──snapshot──▶ SeasonalProvider ──▶ resolveSeasonalSt
                                   └── 访客偏好 / Reduced Motion / 开发预览
 ```
 
-- `ThemeSource`：当前默认使用 `SeasonalCalendarSource` 按日期提供秋季 / 周年主题；也保留
+- `ThemeSource`：当前默认使用 `SeasonalCalendarSource` 按日期提供秋季、冬季和周年主题；也保留
   `StaticThemeSource` 供固定主题和测试使用。
 - `registry`：静态白名单，只接受显式注册的本地主题 manifest；未知 id 一律回退 `none`。
 - `resolveSeasonalState`：纯函数，负责校验 snapshot、查表、合并访客偏好与系统 Reduced Motion。
@@ -54,10 +54,10 @@ http://localhost:3000/?seasonalPreview=demo
 http://localhost:3000/?seasonalPreview=anniversary-2026
 http://localhost:3000/?seasonalPreview=early-fall
 http://localhost:3000/?seasonalPreview=late-fall
+http://localhost:3000/?seasonalPreview=winter
 ```
 
-- `?seasonalPreview=none` 或删除参数即可恢复无主题状态。
-- 未注册的 id 会被忽略并保持 `none`。
+- 删除参数即可恢复自动排期，未注册的 id 也会回到自动排期。
 - 也可以通过 `useSeasonal().setPreviewTheme("demo")` / `setPreviewTheme(null)` 切换。
 
 ## 访客偏好
@@ -114,6 +114,15 @@ http://localhost:3000/?seasonalPreview=late-fall
 `frontend/public/seasonal/fall/`，桌面端显示枝条、艺术字、角饰和少量飘落素材，移动端自动减少
 粒子和大型装饰。动画关闭后仍保留静态主题角饰。两个主题共享 `fall` renderer，各自的素材、
 构图和 manifest 集中在 `themes/fall.ts`。
+
+## 内置冬季主题
+
+`winter` 每年北京时间 12 月 1 日 00:00 启用，覆盖次年 2 月 28 日全天。闰年的
+2 月 29 日 00:00 恢复默认外观，平年在 3 月 1 日 00:00 恢复。
+
+冬季素材位于 `frontend/public/seasonal/winter/`。完整动画模式下，页面在导航栏下方飘雪，
+提问表单和投稿卡片顶部逐步积雪。减少或关闭动画时，表单和卡片显示静态薄雪。
+Winter 艺术字显示在宽屏右侧。
 
 ## 换成 Go API 数据源
 

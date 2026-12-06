@@ -21,10 +21,16 @@ const FallLeaves = dynamic(() => import("./fall-leaves"), {
   loading: () => null,
 });
 
+const WinterSnow = dynamic(() => import("./winter-snow"), {
+  ssr: false,
+  loading: () => null,
+});
+
 const EFFECT_COMPONENTS: Record<SeasonalEffectId, ComponentType<SeasonalEffectProps>> = {
   "demo-petals": DemoPetals,
   "anniversary-stars": AnniversaryStars,
   "fall-leaves": FallLeaves,
+  "winter-snow": WinterSnow,
 };
 
 export function isSeasonalEffectId(value: unknown): value is SeasonalEffectId {

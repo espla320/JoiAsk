@@ -2,6 +2,7 @@ import {
   ANNIVERSARY_THEME_ID,
   EARLY_FALL_THEME_ID,
   LATE_FALL_THEME_ID,
+  WINTER_THEME_ID,
 } from "./theme-ids";
 import type { SeasonalScheduleWindow } from "./schedule-resolver";
 
@@ -9,6 +10,7 @@ export {
   ANNIVERSARY_THEME_ID,
   EARLY_FALL_THEME_ID,
   LATE_FALL_THEME_ID,
+  WINTER_THEME_ID,
 } from "./theme-ids";
 
 export const ANNIVERSARY_START = "2026-10-31T00:00:00+08:00";
@@ -36,6 +38,14 @@ export const SEASONAL_SCHEDULES: readonly SeasonalScheduleWindow[] = [
     themeId: LATE_FALL_THEME_ID,
     start: [10, 15],
     end: [12, 1],
+    priority: 10,
+  },
+  {
+    kind: "annual",
+    themeId: WINTER_THEME_ID,
+    start: [12, 1],
+    // Midnight after February 28. Date.UTC rolls this into March 1 in common years.
+    end: [2, 29],
     priority: 10,
   },
   ANNIVERSARY_SCHEDULE,

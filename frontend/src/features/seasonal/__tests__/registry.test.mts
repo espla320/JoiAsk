@@ -6,6 +6,7 @@ import {
   DEMO_THEME_ID,
   EARLY_FALL_THEME_ID,
   LATE_FALL_THEME_ID,
+  WINTER_THEME_ID,
   getRegisteredThemeIds,
   getTheme,
   isValidThemeId,
@@ -66,6 +67,14 @@ test("unknown and sentinel theme ids resolve to null", () => {
   assert.equal(getTheme(DEFAULT_THEME_ID), null);
   assert.equal(getTheme(null), null);
   assert.equal(getTheme(undefined), null);
+});
+
+test("registers winter snowfall with form and card snowcaps", () => {
+  const winter = getTheme(WINTER_THEME_ID);
+  assert.ok(winter);
+  assert.equal(winter.renderer, "winter");
+  assert.deepEqual(winter.effects, ["winter-snow"]);
+  assert.deepEqual(winter.slots, ["ask-form-decoration", "post-card-top"]);
 });
 
 test("rejects duplicate, malformed and remote manifests", () => {
