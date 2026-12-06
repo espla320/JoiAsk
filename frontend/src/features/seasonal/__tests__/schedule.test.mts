@@ -5,6 +5,7 @@ import {
   EARLY_FALL_THEME_ID,
   LATE_FALL_THEME_ID,
   SEASONAL_SCHEDULES,
+  WINTER_THEME_ID,
 } from "../schedule";
 import {
   resolveSeasonalSchedule,
@@ -68,7 +69,7 @@ test("anniversary source safely falls back to none outside the window", async ()
   });
 });
 
-test("fall schedule switches from early to late fall in China Standard Time", () => {
+test("fall schedule switches from early to late fall and then to winter", () => {
   assert.equal(
     resolveSeasonalSchedule(
       SEASONAL_SCHEDULES,
@@ -102,8 +103,30 @@ test("fall schedule switches from early to late fall in China Standard Time", ()
       SEASONAL_SCHEDULES,
       new Date("2026-12-01T00:00:00+08:00")
     ).themeId,
-    null
+    WINTER_THEME_ID
   );
+});
+
+test("winter recurs through February 28 in China Standard Time", async () => {
+  const resolve = (date: string) =>
+    resolveSeasonalSchedule(SEASONAL_SCHEDULES, new Date(date)).themeId;
+  assert.equal(resolve("2026-11-30T15:59:59.999Z"), LATE_FALL_THEME_ID);
+  assert.equal(resolve("2027-01-01T00:00:00+08:00"), WINTER_THEME_ID);
+  assert.equal(resolve("2027-02-28T15:59:59.999Z"), WINTER_THEME_ID);
+  assert.equal(resolve("2027-02-28T16:00:00.000Z"), null);
+  assert.equal(resolve("2027-12-01T00:00:00+08:00"), WINTER_THEME_ID);
+  assert.equal(resolve("2028-02-28T23:59:59.999+08:00"), WINTER_THEME_ID);
+  assert.equal(resolve("2028-02-29T00:00:00+08:00"), null);
+
+  const source = new SeasonalCalendarSource(
+    () => new Date("2027-01-01T00:00:00+08:00")
+  );
+  assert.deepEqual(await source.getSnapshot(), {
+    version: 1,
+    themeId: WINTER_THEME_ID,
+    effectsEnabled: true,
+    nextTransitionAt: "2027-02-28T16:00:00.000Z",
+  });
 });
 
 test("fall schedule reports annual boundaries", () => {

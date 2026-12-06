@@ -235,7 +235,7 @@ export function PostCard({ data, isLoggedIn = false, emojiUpdates, archiveUpdate
 
   return (
     <div className="flex flex-col w-full p-6 justify-center items-center">
-      <div className="w-full md:w-auto flex flex-col items-center">
+      <div className="relative w-full md:w-auto flex flex-col items-center">
         <div
           ref={cardRef}
           className="card-wrap relative h-[346px] w-full md:w-[600px] rounded-md overflow-hidden"
@@ -421,6 +421,7 @@ export function PostCard({ data, isLoggedIn = false, emojiUpdates, archiveUpdate
             </div>
           ))}
         </div>
+        <SeasonalSlot name="post-card-top" />
       </div>
 
       {/* Full Image Preview */}

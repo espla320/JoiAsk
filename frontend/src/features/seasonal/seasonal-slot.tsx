@@ -28,6 +28,11 @@ const FallCardCorner = dynamic(() => import("./slots/fall-card-corner"), {
   loading: () => null,
 });
 
+const WinterSnowcap = dynamic(() => import("./slots/winter-snowcap"), {
+  ssr: false,
+  loading: () => null,
+});
+
 // Only explicitly registered slot components can be rendered.
 const SLOT_REGISTRY: Record<
   SeasonalRendererId,
@@ -57,6 +62,10 @@ const SLOT_REGISTRY: Record<
     "navbar-accent": FallNavbarAccent,
     "ask-form-decoration": FallFormDecoration,
     "post-card-corner": FallCardCorner,
+  },
+  winter: {
+    "ask-form-decoration": WinterSnowcap,
+    "post-card-top": WinterSnowcap,
   },
 };
 

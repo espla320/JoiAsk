@@ -889,3 +889,65 @@ html[data-seasonal-renderer="fall"] .card.fabric-card {
     animation: none !important;
   }
 }
+
+/* ── Winter ─────────────────────────────────────────────────────────── */
+
+.seasonal-winter-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.seasonal-winter-wordmark {
+  display: none;
+  position: absolute;
+  top: clamp(112px, 27vh, 260px);
+  /* Center horizontally in the space next to the 600px content column. */
+  left: calc(75% + 150px);
+  width: clamp(210px, 18vw, 290px);
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+@media (min-width: 1120px) {
+  .seasonal-winter-wordmark {
+    display: block;
+  }
+}
+
+.seasonal-winter-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.seasonal-winter-snowcap {
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 auto;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.seasonal-winter-snowcap picture {
+  display: none;
+  position: absolute;
+  inset-inline: -6px;
+  height: clamp(32px, 6vw, 54px);
+  /* All three sprites align their snowy edge at pixel 68 of 112. */
+  transform: translateY(-60.7143%);
+}
+
+.seasonal-winter-snowcap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.seasonal-winter-snowcap[data-motion="full"][data-snow-level="thin"] [data-snow-stage="thin"],
+.seasonal-winter-snowcap[data-motion="full"][data-snow-level="medium"] [data-snow-stage="medium"],
+.seasonal-winter-snowcap[data-motion="full"][data-snow-level="thick"] [data-snow-stage="thick"],
+.seasonal-winter-snowcap:is([data-motion="reduced"], [data-motion="off"]) [data-snow-stage="thin"] {
+  display: block;
+}
